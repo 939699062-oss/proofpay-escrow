@@ -1,0 +1,94 @@
+{
+  "network": "studionet",
+  "chain_id": 61999,
+  "client": "0x98D18249C80B2b928C8961C44d315E1470acbeE1",
+  "worker": "0xcAb08937CD3b8fb5D538c45CAc300c15c8D2bE51",
+  "schema_checked_at": "2026-12-14T10:14:11.999Z",
+  "deploy_tx_hash": "0x0587fd5683e08bbe87e71bb9bbd85123170dbb30b5f564bdb289682b3a578664",
+  "contract_address": "0x3CD768e46c868F760930cc08e45D85e52a148c23",
+  "deploy_success": true,
+  "worker_balance_before_wei": "100000000000000000",
+  "create_job_tx_hash": "0x170c14a2e23fdf282dcc1f3806ce4e970ed86face3a6cfaf26808fc13181b590",
+  "tx_hashes": {
+    "submit_0": "0x2fd1083c2a686eb8857e7e41513cabbcfbf6af2f3a0b91ac19609d42c86f36c1",
+    "review_0": "0xddd7ef9aa978adad908eb7cf9a24619e265b3ad2a678425e4180523dca344d86",
+    "accept_0": "0x6ead59b0d1f072f20aeb9ebc444f63a2bd492cbcfd2e7a11824046321317d16d",
+    "submit_1": "0xa1f352c7f65efc30e9cc01803c3b961df30b7d702124ba374f3fe701dc5a0d07",
+    "review_1": "0x143e47321e7efef8ac91c1f09933f31074e80f64797a03e08ac714d7e29320df",
+    "accept_1": "0x4acf42ff04f6d4d751fda1fc4aa023058e9ba020186dad70e4a879d143676ee5"
+  },
+  "worker_balance_after_wei": "99842743999998119",
+  "live_check": {
+    "job_id": 0,
+    "escrow_wei": "50000000000000000",
+    "title": "ETH research brief",
+    "milestones": [
+      {
+        "appealed_by": "",
+        "client_refund_wei": "12000000000000000",
+        "criteria": "The deliverable page must clearly state that ETH (ether) is the native cryptocurrency/token of the Ethereum blockchain, used to pay transaction fees.",
+        "deliverables": "https://en.wikipedia.org/wiki/Ethereum\nhttps://ethereum.org/en/what-is-ethereum/",
+        "job_id": 0,
+        "key_evidence": "Wikipedia: \"Ether (abbreviation: ETH) is the native cryptocurrency of the platform.\" No visible sentence ties ETH to paying transaction fees.",
+        "reasoning": "Wikipedia clearly says ether (ETH) is the native cryptocurrency of Ethereum, and ethereum.org says Ethereum is powered by ETH. Neither visible text says ETH is used to pay transaction fees. The only fee reference is a 'Network fees' navigation link. The native-token half is met, the fee-payment half is not.",
+        "release_percent": 60,
+        "rounds": 1,
+        "score": 60,
+        "status": "settled",
+        "title": "Native-token brief",
+        "weight_percent": 60,
+        "worker_amount_wei": "18000000000000000",
+        "worker_note": "Brief and sources delivered; both pages cover ETH as native token."
+      },
+      {
+        "appealed_by": "",
+        "client_refund_wei": 0,
+        "criteria": "The deliverable must come from an authoritative source about Ethereum (official site or encyclopedia) and describe what Ethereum is.",
+        "deliverables": "https://en.wikipedia.org/wiki/Ethereum\nhttps://ethereum.org/en/what-is-ethereum/",
+        "job_id": 0,
+        "key_evidence": "Both pages are from allowed authoritative domains and state Ethereum is a decentralized blockchain/smart-contract platform with Ether (ETH) as native cryptocurrency.",
+        "reasoning": "Deliverable includes two allowed authoritative sources: Wikipedia’s Ethereum article and ethereum.org’s What is Ethereum page. Both explicitly describe Ethereum as a decentralized blockchain/smart-contract platform and identify Ether (ETH) as its native cryptocurrency, satisfying the source pack criteria.",
+        "release_percent": 100,
+        "rounds": 1,
+        "score": 100,
+        "status": "settled",
+        "title": "Source pack",
+        "weight_percent": 40,
+        "worker_amount_wei": "20000000000000000",
+        "worker_note": "Brief and sources delivered; both pages cover ETH as native token."
+      }
+    ],
+    "deliverables": "https://en.wikipedia.org/wiki/Ethereum\nhttps://ethereum.org/en/what-is-ethereum/",
+    "note": "Brief and sources delivered; both pages cover ETH as native token.",
+    "job": {
+      "client": "0x98D18249C80B2b928C8961C44d315E1470acbeE1",
+      "escrow_wei": "50000000000000000",
+      "milestone_ids": "0,1",
+      "paid_worker_wei": "38000000000000000",
+      "refunded_wei": "12000000000000000",
+      "settled_count": 2,
+      "status": "completed",
+      "title": "ETH research brief",
+      "worker": "0xcAb08937CD3b8fb5D538c45CAc300c15c8D2bE51"
+    },
+    "worker_reputation": {
+      "avg_score": 80,
+      "jobs_funded": 0,
+      "milestones_settled": 2,
+      "total_earned_wei": "38000000000000000",
+      "total_paid_wei": 0
+    },
+    "client_reputation": {
+      "avg_score": 0,
+      "jobs_funded": 1,
+      "milestones_settled": 0,
+      "total_earned_wei": 0,
+      "total_paid_wei": "38000000000000000"
+    },
+    "stats": {
+      "completed_jobs": 1,
+      "total_escrow_locked_wei": "50000000000000000",
+      "total_jobs": 1
+    }
+  }
+}
