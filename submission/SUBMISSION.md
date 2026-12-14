@@ -33,13 +33,13 @@ follow the 7-section Project form verified for PriceCheck/VerdictVault.
   `https://studio.genlayer.com/?import-contract=0x20CdFAe86494d4EE0D62fEb7DA28B6A460d9736d`
 
 ## Section 07 — Project links
-- **Website (required):** GitHub repo URL (see below once pushed).
+- **Website (required):** https://github.com/939699062-oss/proofpay-escrow.
 - **GitHub:** same repo URL. X/Discord/Telegram optional.
 
 ## Evidence URLs (Intelligent Contracts type, if used instead)
 1. Studio: `https://studio.genlayer.com/?import-contract=0x20CdFAe86494d4EE0D62fEb7DA28B6A460d9736d`
 2. Explorer: `https://explorer-studio.genlayer.com/address/0x20CdFAe86494d4EE0D62fEb7DA28B6A460d9736d`
-3. GitHub repo (once pushed)
+3. https://github.com/939699062-oss/proofpay-escrow
 
 ## Live evidence (Studionet, chain 61999, only test GEN)
 | Item | Value |
