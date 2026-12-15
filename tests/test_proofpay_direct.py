@@ -205,6 +205,40 @@ def test_cancel_refund_before_submission_only():
     expect_raises(lambda: c2.cancel_job(0), "cancelled")
 
 
+def test_cancel_after_fast_approve_cannot_drain_other_jobs():
+    # Reviewer regression (zoefunds): fast-approve one milestone of a
+    # funded multi-milestone job before any submission, then cancel
+    # while the job still said "funded" used to refund the FULL escrow
+    # on top of the worker payout, drawing the excess from other
+    # jobs' deposits. Cancellation must now be rejected.
+    c = fresh(); make_job(c)                      # job 0, milestones 0,1
+    gl.message.value = ESCROW
+    c.create_job("other job", WORKER, MILESTONES)  # job 1, milestones 2,3
+    gl.message.value = 0
+    # Client fast-approves milestone 0 (60%) before any submission.
+    assert c.approve_milestone(0) == "settled"
+    assert (WORKER, 600_000) in gl.transfers
+    job = c.get_job(0)
+    assert job["status"] == "in_progress"  # no longer untouched/funded
+    assert job["settled_count"] == 1 and job["paid_worker_wei"] == 600_000
+    # Cancel must fail and move no money at all.
+    transfers_before = list(gl.transfers)
+    expect_raises(lambda: c.cancel_job(0), "cancelled")
+    assert gl.transfers == transfers_before
+    job = c.get_job(0)
+    assert job["status"] == "in_progress" and job["refunded_wei"] == 0
+    # The other job's deposit is untouched and still cancellable in full.
+    assert c.get_job(1)["status"] == "funded"
+    assert c.cancel_job(1) == "cancelled"
+    assert (CLIENT, ESCROW) in gl.transfers
+    # Job 0 still settles its remaining milestone normally; total out
+    # of job 0 equals exactly its own escrow, never more.
+    assert c.approve_milestone(1) == "settled"
+    job = c.get_job(0)
+    assert job["status"] == "completed"
+    assert job["paid_worker_wei"] + job["refunded_wei"] == ESCROW
+
+
 def test_consensus_band_disagreement_rejected():
     c = fresh(); make_job(c)
     gl.message.sender_address = WORKER

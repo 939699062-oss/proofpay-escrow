@@ -1,0 +1,94 @@
+{
+  "network": "studionet",
+  "chain_id": 61999,
+  "client": "0x98D18249C80B2b928C8961C44d315E1470acbeE1",
+  "worker": "0xcAb08937CD3b8fb5D538c45CAc300c15c8D2bE51",
+  "schema_checked_at": "2026-12-14T10:23:32.601Z",
+  "deploy_tx_hash": "0x419ecb59c38384f273040aa6aa8968a13f2414d59d6df23bbe64ae8d0c9462f2",
+  "contract_address": "0x20CdFAe86494d4EE0D62fEb7DA28B6A460d9736d",
+  "deploy_success": true,
+  "worker_balance_before_wei": "99842743999998119",
+  "create_job_tx_hash": "0x8f570ad32b4e5eb50282757b88fb3d1db96cab67032caff510128714aab3b5fb",
+  "tx_hashes": {
+    "submit_0": "0x4bec86b385db35bd5b55f425135f102f35605038cf8c65f78261b2a6dd40fe70",
+    "review_0": "0x4d6f4984804d9136477b4f98290268cca918645836f6f50128843550c94a562a",
+    "accept_0": "0xb7e3ac22beab4cb42af4749d2cbd74f47340c3b2080c347d79c761e7580dd31f",
+    "submit_1": "0x72b6e1b5f7e5acbd722224849c37992c702cd950c35e1d403b5816568c392b67",
+    "review_1": "0x3cad08dd9fec4ee334145d0fed01f9a16bffe25b3da1a276daf2fcddfda190d7",
+    "accept_1": "0xf984b711cc4299719320eaa8aa255610d85381f714d068e23d168e7665b1195a"
+  },
+  "worker_balance_after_wei": "149685487999996003",
+  "live_check": {
+    "job_id": 0,
+    "escrow_wei": "50000000000000000",
+    "title": "ETH research brief",
+    "milestones": [
+      {
+        "appealed_by": "",
+        "client_refund_wei": 0,
+        "criteria": "The deliverable page must clearly state that ETH (ether) is the native cryptocurrency/token of the Ethereum blockchain, used to pay transaction fees.",
+        "deliverables": "https://en.wikipedia.org/wiki/Ethereum\nhttps://ethereum.org/en/what-is-ethereum/",
+        "job_id": 0,
+        "key_evidence": "Deliverable 1: 'Ether (abbreviation: ETH) is the native cryptocurrency of the platform.' Deliverable 2: 'Ethereum is a decentralized blockchain network and software development platform, powered by the cryptocurrency ether (ETH).'",
+        "reasoning": "Both deliverables explicitly state that ETH (ether) is the native cryptocurrency of the Ethereum blockchain, fulfilling the acceptance criteria. No missing or unrelated work detected.",
+        "release_percent": 100,
+        "rounds": 1,
+        "score": 100,
+        "status": "settled",
+        "title": "Native-token brief",
+        "weight_percent": 60,
+        "worker_amount_wei": "30000000000000000",
+        "worker_note": "Brief and sources delivered; both pages cover ETH as native token."
+      },
+      {
+        "appealed_by": "",
+        "client_refund_wei": 0,
+        "criteria": "The deliverable must come from an authoritative source about Ethereum (official site or encyclopedia) and describe what Ethereum is.",
+        "deliverables": "https://en.wikipedia.org/wiki/Ethereum\nhttps://ethereum.org/en/what-is-ethereum/",
+        "job_id": 0,
+        "key_evidence": "Deliverable 1 (Wikipedia) and Deliverable 2 (ethereum.org) both define Ethereum as a decentralized blockchain/platform, satisfying both the 'authoritative source' and 'description' requirements.",
+        "reasoning": "The worker provided two sources that fully meet the acceptance criteria. Deliverable 1 is from Wikipedia (an encyclopedia) and Deliverable 2 is from ethereum.org (the official site). Both sources clearly describe what Ethereum is (a decentralized blockchain/platform).",
+        "release_percent": 100,
+        "rounds": 1,
+        "score": 100,
+        "status": "settled",
+        "title": "Source pack",
+        "weight_percent": 40,
+        "worker_amount_wei": "20000000000000000",
+        "worker_note": "Brief and sources delivered; both pages cover ETH as native token."
+      }
+    ],
+    "deliverables": "https://en.wikipedia.org/wiki/Ethereum\nhttps://ethereum.org/en/what-is-ethereum/",
+    "note": "Brief and sources delivered; both pages cover ETH as native token.",
+    "job": {
+      "client": "0x98D18249C80B2b928C8961C44d315E1470acbeE1",
+      "escrow_wei": "50000000000000000",
+      "milestone_ids": "0,1",
+      "paid_worker_wei": "50000000000000000",
+      "refunded_wei": 0,
+      "settled_count": 2,
+      "status": "completed",
+      "title": "ETH research brief",
+      "worker": "0xcAb08937CD3b8fb5D538c45CAc300c15c8D2bE51"
+    },
+    "worker_reputation": {
+      "avg_score": 100,
+      "jobs_funded": 0,
+      "milestones_settled": 2,
+      "total_earned_wei": "50000000000000000",
+      "total_paid_wei": 0
+    },
+    "client_reputation": {
+      "avg_score": 0,
+      "jobs_funded": 1,
+      "milestones_settled": 0,
+      "total_earned_wei": 0,
+      "total_paid_wei": "50000000000000000"
+    },
+    "stats": {
+      "completed_jobs": 1,
+      "total_escrow_locked_wei": "50000000000000000",
+      "total_jobs": 1
+    }
+  }
+}

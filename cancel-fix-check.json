@@ -1,0 +1,80 @@
+{
+  "contract_address": "0xE6b8194928CD299Eff193E5E2A330d0F34E7de01",
+  "escrow_per_job_wei": "10000000000000000",
+  "create_job_a_tx": "0xd1d63eb3780912cb50c1a41c310a0a59df202a28b866455b09d4c3da7a312104",
+  "create_job_b_tx": "0xdb7ddd747246cd3efdc592c1935eaf46737b8f20adccbd763282b19894c53ecd",
+  "job_a": 2,
+  "job_b": 3,
+  "milestones_a": [
+    4,
+    5
+  ],
+  "approve_tx": "0x9e78383cee381050a9da930c5a6c6c5df37b1f2cb3e75e65ec437a3c01cfd93e",
+  "job_a_after_approve": {
+    "client": "0x98D18249C80B2b928C8961C44d315E1470acbeE1",
+    "escrow_wei": "10000000000000000",
+    "milestone_ids": "4,5",
+    "paid_worker_wei": 6000000000000000,
+    "refunded_wei": 0,
+    "settled_count": 1,
+    "status": "in_progress",
+    "title": "Cancel-fix regression A",
+    "worker": "0xbF6ba5ab7B640b4eC1d458660fA8b4897f279E8e"
+  },
+  "cancel_attempt_tx": "0xcaa1d33c5e1967edac5d04fb8f39b18f356b05df0d83d77c9e2f332d6faddc8f",
+  "cancel_rejected": true,
+  "job_a_after_cancel_attempt": {
+    "client": "0x98D18249C80B2b928C8961C44d315E1470acbeE1",
+    "escrow_wei": "10000000000000000",
+    "milestone_ids": "4,5",
+    "paid_worker_wei": 6000000000000000,
+    "refunded_wei": 0,
+    "settled_count": 1,
+    "status": "in_progress",
+    "title": "Cancel-fix regression A",
+    "worker": "0xbF6ba5ab7B640b4eC1d458660fA8b4897f279E8e"
+  },
+  "job_b_after_cancel_attempt": {
+    "client": "0x98D18249C80B2b928C8961C44d315E1470acbeE1",
+    "escrow_wei": "10000000000000000",
+    "milestone_ids": "6,7",
+    "paid_worker_wei": 0,
+    "refunded_wei": 0,
+    "settled_count": 0,
+    "status": "funded",
+    "title": "Cancel-fix regression B",
+    "worker": "0xbF6ba5ab7B640b4eC1d458660fA8b4897f279E8e"
+  },
+  "cancel_job_b_tx": "0x4cc876b6eab87ae2192553426778e3d0e41824d052b23a8cb72553637d390674",
+  "job_b_final": {
+    "client": "0x98D18249C80B2b928C8961C44d315E1470acbeE1",
+    "escrow_wei": "10000000000000000",
+    "milestone_ids": "6,7",
+    "paid_worker_wei": 0,
+    "refunded_wei": "10000000000000000",
+    "settled_count": 0,
+    "status": "cancelled",
+    "title": "Cancel-fix regression B",
+    "worker": "0xbF6ba5ab7B640b4eC1d458660fA8b4897f279E8e"
+  },
+  "approve_second_tx": "0xe539485f22bcac1c39e6c3ad345592872a6b271ae1da72f2ec5af3ba51a88189",
+  "job_a_final": {
+    "client": "0x98D18249C80B2b928C8961C44d315E1470acbeE1",
+    "escrow_wei": "10000000000000000",
+    "milestone_ids": "4,5",
+    "paid_worker_wei": "10000000000000000",
+    "refunded_wei": 0,
+    "settled_count": 2,
+    "status": "completed",
+    "title": "Cancel-fix regression A",
+    "worker": "0xbF6ba5ab7B640b4eC1d458660fA8b4897f279E8e"
+  },
+  "assertions": {
+    "cancel_after_fast_approve_rejected": true,
+    "job_a_in_progress_after_approve": true,
+    "job_a_settled_once_after_approve": true,
+    "job_b_untouched_by_cancel_attempt": true,
+    "job_a_total_out_equals_escrow": true,
+    "job_a_completed": true
+  }
+}

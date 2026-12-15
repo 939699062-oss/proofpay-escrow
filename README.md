@@ -32,7 +32,7 @@ submission/SUBMISSION.md     paste-ready Portal Project-form packet
 
 ```
 Job:       funded ──first submission──▶ in_progress ──all settled──▶ completed
-             └──cancel (client, untouched)──▶ cancelled (full refund)
+             └──cancel (client, zero settled)──▶ cancelled (full refund)
 
 Milestone: pending ──submit (worker)──▶ submitted ──review──▶ reviewed
               │                                               │  │
@@ -54,7 +54,9 @@ Milestone: pending ──submit (worker)──▶ submitted ──review──�
 - **Appeal round**: either party appeals once with new evidence; the
   final review sees the first review and settles immediately.
 - **Fast paths**: client approve-at-100% without AI; cancel with full
-  refund before any submission.
+  refund only while zero milestones have settled (a fast-approved
+  milestone moves the job to in_progress, so cancellation can never
+  refund escrow already paid out or draw on other jobs' deposits).
 - **Reputation ledger**: milestones settled / total earned / average
   score (worker), jobs funded / total paid (client), credited once.
 - **Consensus**: `gl.eq_principle.prompt_comparative` — score and
@@ -72,14 +74,14 @@ Milestone: pending ──submit (worker)──▶ submitted ──review──�
 | `appeal_review(milestone_id, grounds, urls)` | write | Party-only, once |
 | `final_review(milestone_id)` | write | Appeal review → settle + pay |
 | `approve_milestone(milestone_id)` | write | Client fast-path, 100% |
-| `cancel_job(job_id)` | write | Client refund before submission |
+| `cancel_job(job_id)` | write | Client refund, zero settled milestones only |
 | `get_job` / `get_milestone` / `list_jobs` / `get_job_count` | view | Escrow records |
 | `get_reputation(address)` / `get_stats()` | view | Trust ledger / totals |
 
 ## Run it
 
 ```bash
-python3 tests/test_proofpay_direct.py   # 10 direct-mode tests
+python3 tests/test_proofpay_direct.py   # 11 direct-mode tests
 node deploy-studionet.mjs all           # schema + deploy + live escrow case
 # frontend: serve frontend/ statically (contract address baked in)
 ```

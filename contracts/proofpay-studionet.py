@@ -28,10 +28,10 @@ trust record for hiring humans or AI agents.
 
 Lifecycle (state machines, role-guarded)
 ----------------------------------------
-Job:       funded ──first submission──▶ in_progress
+Job:       funded ──first submission or settlement──▶ in_progress
              │                              │
-             └──cancel (client, before      └──all milestones settled──▶ completed
-                any submission)──▶ cancelled (full refund)
+             └──cancel (client, zero        └──all milestones settled──▶ completed
+                settled milestones)──▶ cancelled (full refund)
 
 Milestone: pending ──submit (worker)──▶ submitted ──review──▶ reviewed
               │                                               │  │
@@ -253,6 +253,11 @@ class ProofPay(gl.Contract):
         if settled_after == total_ms:
             self.job_status[job_id] = "completed"
             self.total_jobs_completed += 1
+        else:
+            # A settlement (including client fast-approve before any
+            # submission) means the job is no longer untouched, so it
+            # can never fall back into the full-refund cancel path.
+            self.job_status[job_id] = "in_progress"
 
     # ---------- write methods ----------
 
@@ -511,15 +516,34 @@ class ProofPay(gl.Contract):
 
     @gl.public.write
     def cancel_job(self, job_id: u256) -> str:
-        """Client-only, before any submission: full escrow refund."""
+        """Client-only, before any submission or settlement: full
+        escrow refund. A job with any settled milestone (e.g. one
+        fast-approved before submission) can never be cancelled, so
+        a cancellation refund can never exceed this job's own
+        unsettled escrow or draw on other jobs' deposits."""
         self._require_job(job_id)
         if self.job_status[job_id] != "funded":
             raise Exception("only a funded, untouched job can be cancelled")
         if self._sender().lower() != self.job_client[job_id].lower():
             raise Exception("only the client can cancel the job")
-        escrow = self.job_escrow[job_id]
-        self._send_gen(self.job_client[job_id], escrow)
-        self.job_refunded[job_id] = escrow
+        if (
+            self.job_settled_count[job_id] != u256(0)
+            or self.job_paid_worker[job_id] != u256(0)
+            or self.job_refunded[job_id] != u256(0)
+        ):
+            raise Exception(
+                "cannot cancel after a milestone has settled; "
+                "cancellation requires zero settled milestones"
+            )
+        # Refund only this job's unsettled remainder (== full escrow
+        # given the zero-settled guard above).
+        refund = (
+            self.job_escrow[job_id]
+            - self.job_paid_worker[job_id]
+            - self.job_refunded[job_id]
+        )
+        self._send_gen(self.job_client[job_id], refund)
+        self.job_refunded[job_id] += refund
         self.job_status[job_id] = "cancelled"
         return "cancelled"
 
