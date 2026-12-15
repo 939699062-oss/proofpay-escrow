@@ -193,8 +193,15 @@ class ProofPay(gl.Contract):
 
     # ---------- helpers ----------
 
+    @staticmethod
+    def _norm(address: str) -> str:
+        """Canonical address identity: stripped, lowercase. Every party
+        identity, authorization check, and reputation key goes through
+        this, so mixed-case and lowercase spellings are one address."""
+        return str(address).strip().lower()
+
     def _sender(self) -> str:
-        return str(gl.message.sender_address)
+        return self._norm(str(gl.message.sender_address))
 
     def _require_job(self, job_id: u256):
         if job_id not in self.job_title:
@@ -225,8 +232,8 @@ class ProofPay(gl.Contract):
             )
             if escrow > accounted:
                 client_refund += escrow - accounted
-        client = self.job_client[job_id]
-        worker = self.job_worker[job_id]
+        client = self._norm(self.job_client[job_id])
+        worker = self._norm(self.job_worker[job_id])
         self._send_gen(worker, worker_amount)
         self._send_gen(client, client_refund)
         self.ms_worker_amount[milestone_id] = worker_amount
@@ -273,7 +280,8 @@ class ProofPay(gl.Contract):
         if len(worker) < 10 or len(worker) > 64:
             raise Exception("worker must be an address-like string")
         client = self._sender()
-        if worker.lower() == client.lower():
+        worker = self._norm(worker)
+        if worker == client:
             raise Exception("client and worker must differ")
         rows = _parse_milestones(milestones)
 
@@ -597,6 +605,7 @@ class ProofPay(gl.Contract):
 
     @gl.public.view
     def get_reputation(self, address: str) -> dict:
+        address = self._norm(address)
         settled = self.rep_milestones_settled.get(address, u256(0))
         score_sum = self.rep_score_sum.get(address, u256(0))
         return {

@@ -149,7 +149,7 @@ def test_review_partial_release_exact_split():
     assert ms["worker_amount_wei"] == 450_000
     assert ms["client_refund_wei"] == 150_000
     assert (WORKER, 450_000) in gl.transfers
-    assert (CLIENT, 150_000) in gl.transfers
+    assert (CLIENT.lower(), 150_000) in gl.transfers
     rep = c.get_reputation(WORKER)
     assert rep["milestones_settled"] == 1 and rep["avg_score"] == 80
     assert rep["total_earned_wei"] == 450_000
@@ -195,7 +195,7 @@ def test_cancel_refund_before_submission_only():
     expect_raises(lambda: c.cancel_job(0), "client")
     gl.message.sender_address = CLIENT
     assert c.cancel_job(0) == "cancelled"
-    assert (CLIENT, ESCROW) in gl.transfers
+    assert (CLIENT.lower(), ESCROW) in gl.transfers
     assert c.get_job(0)["refunded_wei"] == ESCROW
     # after submission, cancel is closed
     c2 = fresh(); make_job(c2)
@@ -230,7 +230,7 @@ def test_cancel_after_fast_approve_cannot_drain_other_jobs():
     # The other job's deposit is untouched and still cancellable in full.
     assert c.get_job(1)["status"] == "funded"
     assert c.cancel_job(1) == "cancelled"
-    assert (CLIENT, ESCROW) in gl.transfers
+    assert (CLIENT.lower(), ESCROW) in gl.transfers
     # Job 0 still settles its remaining milestone normally; total out
     # of job 0 equals exactly its own escrow, never more.
     assert c.approve_milestone(1) == "settled"
@@ -275,6 +275,20 @@ def test_full_job_two_milestones_reputation():
     rep = c.get_reputation(WORKER)
     assert rep["milestones_settled"] == 2 and rep["avg_score"] == 80
     assert c.get_reputation(CLIENT)["total_paid_wei"] == ESCROW
+
+
+
+def test_mixed_case_worker_reputation_not_split():
+    c = fresh()
+    mixed = "0xAbCdEf0123456789AbCdEf0123456789AbCdEf01"
+    c.create_job("t", mixed, MILESTONES); gl.message.value = 0
+    assert c.get_job(0)["worker"] == mixed.lower()
+    gl.message.sender_address = CLIENT
+    c.approve_milestone(0)
+    for spelling in (mixed, mixed.lower()):
+        rep = c.get_reputation(spelling)
+        assert rep["milestones_settled"] == 1, (spelling, rep)
+    assert c.get_reputation(CLIENT.lower())["jobs_funded"] == 1
 
 
 if __name__ == "__main__":

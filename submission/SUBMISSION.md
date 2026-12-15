@@ -27,24 +27,24 @@ follow the 7-section Project form verified for PriceCheck/VerdictVault.
    **Description:** `Accepting a review settles the milestone: its escrow share splits by release_percent into native GEN transfers to worker and client (partial work, partial pay). Either party may appeal once with new evidence for a final review. Client fast-approve and cancel/refund cover happy/abortive paths; cancellation requires zero settled milestones, so a fast-approved milestone can never be refunded again or draw on other jobs deposits. Settlements credit a reputation ledger (earned, avg score, paid).`
 
 ## Section 06 — Verification outcome (limit 500) + deployment
-`Redeployed on Studionet (61999) after reviewer fix: 0xE6b8194928CD299Eff193E5E2A330d0F34E7de01. Cancel now requires zero settled milestones; live regression: fast-approve 60% then cancel was rejected on-chain, other job untouched. Tests 11/11.`
-- **Deployment URL (environment: studio):** `https://explorer-studio.genlayer.com/address/0xE6b8194928CD299Eff193E5E2A330d0F34E7de01`
+`Redeployed on Studionet (61999) after reviewer fix: 0xDaCEAff280d52b4cF3e414BaBD83aDDb477F5a7D. Cancel now requires zero settled milestones; live regression: fast-approve 60% then cancel was rejected on-chain, other job untouched. Tests 12/12.`
+- **Deployment URL (environment: studio):** `https://explorer-studio.genlayer.com/address/0xDaCEAff280d52b4cF3e414BaBD83aDDb477F5a7D`
 - **Contract link (Studio import):**
-  `https://studio.genlayer.com/?import-contract=0xE6b8194928CD299Eff193E5E2A330d0F34E7de01`
+  `https://studio.genlayer.com/?import-contract=0xDaCEAff280d52b4cF3e414BaBD83aDDb477F5a7D`
 
 ## Section 07 — Project links
 - **Website (required):** https://github.com/939699062-oss/proofpay-escrow.
 - **GitHub:** same repo URL. X/Discord/Telegram optional.
 
 ## Evidence URLs (Intelligent Contracts type, if used instead)
-1. Studio: `https://studio.genlayer.com/?import-contract=0xE6b8194928CD299Eff193E5E2A330d0F34E7de01`
-2. Explorer: `https://explorer-studio.genlayer.com/address/0xE6b8194928CD299Eff193E5E2A330d0F34E7de01`
+1. Studio: `https://studio.genlayer.com/?import-contract=0xDaCEAff280d52b4cF3e414BaBD83aDDb477F5a7D`
+2. Explorer: `https://explorer-studio.genlayer.com/address/0xDaCEAff280d52b4cF3e414BaBD83aDDb477F5a7D`
 3. https://github.com/939699062-oss/proofpay-escrow
 
 ## Live evidence (Studionet, chain 61999, only test GEN)
 | Item | Value |
 |---|---|
-| Contract | `0xE6b8194928CD299Eff193E5E2A330d0F34E7de01` |
+| Contract | `0xDaCEAff280d52b4cF3e414BaBD83aDDb477F5a7D` |
 | Deploy tx (fixed) | `0x9c710602d8ab8afceda0c63ba09f18913fc2fe8f38fbe64da5855be3232db50d` |
 | Cancel-after-fast-approve attempt (rejected) | `0xcaa1d33c5e1967edac5d04fb8f39b18f356b05df0d83d77c9e2f332d6faddc8f` |
 | Previous contract (pre-fix, Job #0 evidence below) | `0x20CdFAe86494d4EE0D62fEb7DA28B6A460d9736d` |
